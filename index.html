@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudPass | Smart Bus Booking</title>
+<style>
+:root{--navy:#10213b;--blue:#2864e8;--cyan:#28c5d8;--bg:#f4f7fc;--ink:#17243a;--muted:#718096;--line:#e6ebf3;--white:#fff;--green:#159b70}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #10213b22}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--cyan)}nav{display:flex;gap:22px;align-items:center}nav a{color:#d9e4f7;text-decoration:none;font-size:14px;cursor:pointer}nav a:hover{color:white}.navbtn{background:var(--blue);color:white;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+.hero{padding:58px 5% 85px;background:linear-gradient(115deg,#10213b 0%,#173d72 60%,#2468b9 100%);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff22;border-radius:50%;right:7%;top:-180px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+.hero-inner{max-width:1180px;margin:auto;position:relative;z-index:1}.eyebrow{color:#7ce7ef;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.08;max-width:650px;margin:14px 0}.hero p{color:#d5e1f2;max-width:560px;line-height:1.7}
+.searchbox{background:white;color:var(--ink);padding:20px;border-radius:16px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:13px;max-width:1000px;margin-top:30px;box-shadow:0 18px 45px #071a3540}
+.field label{display:block;font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 8px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfcff;color:var(--ink);font-size:14px;outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}
+.search-btn{align-self:end;background:var(--blue);color:white;border:0;border-radius:10px;padding:13px 22px;font-weight:800;cursor:pointer}
+main{max-width:1180px;margin:35px auto;padding:0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 18px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-45px;position:relative;z-index:2}.stat{background:white;border:1px solid var(--line);padding:18px;border-radius:14px;box-shadow:0 10px 25px #17243a0a}.stat strong{display:block;font-size:25px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.bus-list{display:grid;gap:14px}.bus{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;display:grid;grid-template-columns:1.2fr 1.5fr .8fr auto;align-items:center;gap:16px;box-shadow:0 5px 18px #17243a08}.bus-name{font-weight:800}.bus-type{font-size:12px;color:var(--muted);margin-top:5px}.route{display:flex;align-items:center;gap:12px}.route strong{font-size:18px}.route small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.line{height:1px;flex:1;background:#cbd5e1;position:relative}.line:after{content:"➜";position:absolute;right:0;top:-10px;color:var(--blue)}.price{font-size:20px;font-weight:800}.price small{display:block;font-size:11px;color:var(--muted);font-weight:500}.book-btn{background:#eaf0ff;color:var(--blue);border:0;border-radius:9px;padding:11px 16px;font-weight:800;cursor:pointer}.book-btn:hover{background:var(--blue);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}.empty{color:var(--muted);font-size:14px;padding:18px;text-align:center;background:#f8faff;border-radius:10px}
+.booking-card{border:1px dashed #b9c8df;background:#f9fbff;border-radius:13px;padding:16px;margin-top:12px;display:flex;justify-content:space-between;gap:15px;align-items:center}.booking-card h3{margin:0 0 5px;font-size:16px}.booking-card p{margin:4px 0;color:var(--muted);font-size:12px}.ticket-id{font-family:monospace;color:var(--blue);font-weight:800}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:white;border:1px solid var(--line);padding:20px;border-radius:14px}.feature .ico{font-size:25px}.feature h3{margin:12px 0 7px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+footer{margin-top:55px;background:var(--navy);color:#d9e4f7;padding:28px 5%;text-align:center;font-size:12px}
+.modal{position:fixed;inset:0;background:#071326aa;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modal-box{background:white;width:min(460px,100%);border-radius:17px;padding:25px;box-shadow:0 25px 70px #0004}.modal-box h2{margin:0 0 7px}.modal-box>p{color:var(--muted);font-size:13px}.modal-box .field{margin:13px 0}.modal-actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary{border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--blue);color:white;flex:1}.secondary{background:#edf1f7;color:var(--ink)}.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#10213b;color:white;padding:12px 18px;border-radius:10px;display:none;z-index:20;font-size:13px}
+@media(max-width:800px){nav{gap:10px}nav a{font-size:12px}.searchbox{grid-template-columns:1fr 1fr}.search-btn{width:100%}.bus{grid-template-columns:1fr 1fr}.route{order:3}.bus .book-btn{order:4}.features{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{padding:14px 5%}nav a:not(:last-child){display:none}.hero{padding:43px 5% 75px}.searchbox{grid-template-columns:1fr}.stats{grid-template-columns:1fr;margin-top:-35px}.bus{grid-template-columns:1fr 1fr;gap:12px}.route{grid-column:1/-1;order:3}.bus .book-btn{order:4}.features{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.booking-card{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Cloud<span>Pass</span> ☁</div>
+  <nav>
+    <a href="#home">Home</a><a href="#buses">Find Buses</a><a href="#bookings">My Bookings</a><a href="#features">Features</a>
+    <button class="navbtn" onclick="document.querySelector('#buses').scrollIntoView({behavior:'smooth'})">Book a Pass</button>
+  </nav>
+</header>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">Smart • Secure • Cloud ready</div>
+  <h1>Your journey, one simple bus pass.</h1>
+  <p>Search routes, compare fixed fares and keep your digital bus pass in one place. A faster and more reliable way to plan your daily travel.</p>
+  <form class="searchbox" id="searchForm">
+   <div class="field"><label>From</label><select id="from"><option value="Bhopal">Bhopal</option><option>Indore</option><option>Ujjain</option><option>Jabalpur</option><option>Gwalior</option></select></div>
+   <div class="field"><label>To</label><select id="to"><option>Indore</option><option>Bhopal</option><option>Ujjain</option><option>Jabalpur</option><option>Gwalior</option></select></div>
+   <div class="field"><label>Journey date</label><input id="date" type="date" required></div>
+   <button class="search-btn" type="submit">Search buses →</button>
+  </form>
+ </div>
+</section>
+<main>
+ <section class="stats">
+  <div class="stat"><strong>24/7</strong><span>Booking access in this demo</span></div>
+  <div class="stat"><strong>100%</strong><span>Fare calculated from fixed route data</span></div>
+  <div class="stat"><strong>Digital</strong><span>Pass stored on this device</span></div>
+ </section>
+ <section id="buses">
+  <div class="section-head"><div><h2>Available buses</h2><p id="routeLabel">Popular routes from Bhopal</p></div><span style="font-size:12px;color:#718096">Demo schedules</span></div>
+  <div class="bus-list" id="busList"></div>
+ </section>
+ <section class="panel" id="bookings">
+  <div class="section-head"><div><h2>My digital passes</h2><p>Your confirmed bookings are saved in this browser.</p></div></div>
+  <div id="bookingList" class="empty">You don't have any bookings yet. Search a bus and book your first pass.</div>
+ </section>
+ <section id="features">
+  <div class="section-head"><div><h2>Built for dependable travel</h2><p>Key ideas behind a cloud-based booking platform.</p></div></div>
+  <div class="features">
+   <article class="feature"><div class="ico">🔐</div><h3>Secure digital records</h3><p>Unique booking IDs and saved booking records help users retrieve their passes.</p></article>
+   <article class="feature"><div class="ico">₹</div><h3>Consistent pricing</h3><p>Fares are calculated from the route catalogue, not entered by the passenger.</p></article>
+   <article class="feature"><div class="ico">☁️</div><h3>Cloud scalability</h3><p>Designed to connect to cloud hosting and auto-scaling services as traffic grows.</p></article>
+  </div>
+ </section>
+</main>
+<footer>© 2026 CloudPass — College Project Prototype. Demo bookings only; no real ticket or payment is issued.</footer>
+
+<div class="modal" id="bookingModal">
+ <div class="modal-box">
+  <h2>Confirm your bus pass</h2><p id="modalRoute"></p>
+  <form id="bookingForm">
+   <div class="field"><label>Passenger name</label><input id="passenger" maxlength="60" placeholder="Enter full name" required></div>
+   <div class="field"><label>Mobile number</label><input id="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required></div>
+   <div class="field"><label>Passengers</label><select id="seats"><option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option></select></div>
+   <div style="display:flex;justify-content:space-between;padding:12px;background:#f4f7fc;border-radius:9px"><span>Total fare</span><strong id="totalFare">₹0</strong></div>
+   <div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Confirm booking</button></div>
+  </form>
+  <div class="notice">Prototype note: this demo does not collect payment. Booking data is stored only in this browser using local storage.</div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const routes = [
+ {from:"Bhopal",to:"Indore",fare:350,depart:"07:30 AM",arrive:"12:00 PM",bus:"MP Express",type:"AC Seater"},
+ {from:"Bhopal",to:"Indore",fare:280,depart:"09:15 AM",arrive:"02:00 PM",bus:"City Traveller",type:"Non-AC Seater"},
+ {from:"Bhopal",to:"Ujjain",fare:220,depart:"08:00 AM",arrive:"11:30 AM",bus:"Mahakal Travels",type:"AC Seater"},
+ {from:"Bhopal",to:"Jabalpur",fare:480,depart:"06:45 AM",arrive:"01:30 PM",bus:"Narmada Roadways",type:"AC Sleeper"},
+ {from:"Indore",to:"Bhopal",fare:350,depart:"08:30 AM",arrive:"01:00 PM",bus:"MP Express",type:"AC Seater"},
+ {from:"Ujjain",to:"Bhopal",fare:220,depart:"10:00 AM",arrive:"01:30 PM",bus:"Mahakal Travels",type:"AC Seater"},
+ {from:"Gwalior",to:"Bhopal",fare:520,depart:"07:00 AM",arrive:"02:00 PM",bus:"Central Lines",type:"AC Sleeper"},
+ {from:"Jabalpur",to:"Bhopal",fare:480,depart:"09:00 AM",arrive:"03:45 PM",bus:"Narmada Roadways",type:"AC Sleeper"}
+];
+let selectedBus=null, selectedDate="";
+const $=id=>document.getElementById(id);
+function getBookings(){try{return JSON.parse(localStorage.getItem("cloudpass_bookings")||"[]")}catch(e){return []}}
+function saveBookings(items){localStorage.setItem("cloudpass_bookings",JSON.stringify(items))}
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function renderBuses(from=$("from").value,to=$("to").value){
+ const matches=routes.map((r,i)=>({...r,index:i})).filter(r=>r.from===from&&r.to===to);
+ $("routeLabel").textContent=`${from} → ${to} · ${matches.length} bus option(s)`;
+ $("busList").innerHTML=matches.length?matches.map(r=>`
+ <article class="bus">
+  <div><div class="bus-name">${r.bus}</div><div class="bus-type">${r.type}</div></div>
+  <div class="route"><div><strong>${r.depart}</strong><small>${r.from}</small></div><div class="line"></div><div><strong>${r.arrive}</strong><small>${r.to}</small></div></div>
+  <div class="price">${money(r.fare)}<small>per passenger · fixed fare</small></div>
+  <button class="book-btn" onclick="openBooking(${r.index})">Book pass</button>
+ </article>`).join(""):`<div class="empty">No demo buses found for this route. Try another route.</div>`;
+}
+function openBooking(index){
+ selectedBus=routes[index];selectedDate=$("date").value;
+ if(!selectedDate){toast("Please select your journey date first.");$("date").focus();return}
+ $("modalRoute").textContent=`${selectedBus.from} → ${selectedBus.to} · ${selectedBus.bus} · ${selectedDate}`;
+ $("passenger").value="";$("mobile").value="";$("seats").value="1";updateFare();
+ $("bookingModal").classList.add("show");
+}
+function closeModal(){$("bookingModal").classList.remove("show")}
+function updateFare(){$("totalFare").textContent=money(selectedBus.fare*Number($("seats").value))}
+$("seats").addEventListener("change",updateFare);
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();if($("from").value===$("to").value){toast("From and To locations must be different.");return}renderBuses();$("buses").scrollIntoView({behavior:"smooth"})});
+$("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!selectedBus)return;
+ const name=$("passenger").value.trim(),mobile=$("mobile").value.trim(),count=Number($("seats").value);
+ if(!name||!/^[0-9]{10}$/.test(mobile)){toast("Please enter valid passenger details.");return}
+ const bookings=getBookings();
+ const duplicate=bookings.some(b=>b.mobile===mobile&&b.date===selectedDate&&b.from===selectedBus.from&&b.to===selectedBus.to);
+ if(duplicate){toast("A booking for this mobile and route already exists on this date.");return}
+ const booking={id:"CP"+Date.now().toString().slice(-8),name,mobile,count,date:selectedDate,from:selectedBus.from,to:selectedBus.to,bus:selectedBus.bus,type:selectedBus.type,fare:selectedBus.fare*count,depart:selectedBus.depart};
+ bookings.unshift(booking);saveBookings(bookings);closeModal();renderBookings();toast("Your demo bus pass has been created!");
+ $("bookings").scrollIntoView({behavior:"smooth"});
+});
+function renderBookings(){
+ const items=getBookings();
+ if(!items.length){$("bookingList").className="empty";$("bookingList").textContent="You don't have any bookings yet. Search a bus and book your first pass.";return}
+ $("bookingList").className="";
+ $("bookingList").innerHTML=items.map(b=>`<article class="booking-card">
+  <div><h3>${b.from} → ${b.to}</h3><p>${b.bus} · ${b.type} · ${b.depart}</p><p>Passenger: ${escapeHTML(b.name)} · ${b.count} passenger(s) · ${b.date}</p><p class="ticket-id">PASS ID: ${b.id}</p></div>
+  <div><strong>${money(b.fare)}</strong><p style="color:#159b70;font-size:12px;font-weight:800">● CONFIRMED (DEMO)</p><button class="secondary" onclick="deleteBooking('${b.id}')">Delete</button></div>
+ </article>`).join("");
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function deleteBooking(id){saveBookings(getBookings().filter(b=>b.id!==id));renderBookings();toast("Booking removed from this device.")}
+const today=new Date();$("date").min=today.toISOString().split("T")[0];$("date").value=$("date").min;
+renderBuses();renderBookings();
+</script>
+</body>
+</html>
